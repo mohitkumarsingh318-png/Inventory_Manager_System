@@ -22,6 +22,9 @@ def require_auth_for_inventory():
     from flask import request
     from controllers.auth_controller import get_current_user
 
+    if request.method == "OPTIONS":
+        return None
+
     if request.path.startswith("/products") or request.path.startswith("/stock"):
         if not get_current_user():
             return jsonify({"error": "Authentication required"}), 401
